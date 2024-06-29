@@ -25,7 +25,7 @@ Unity의 컴포넌트는 엔티티의 특정 속성이나 동작을 정의하는
 
 #### 표준 컴포넌트
 
-표준 컴포넌트는 `IComponentData` 인터페이스를 구현하는 타입입니다. 표준 컴포넌트는 부착된 엔티티에 대한 정보를 보유하는 데이터 필드를 선택적으로 가질 수 있습니다.
+표준 컴포넌트는 **`IComponentData`** 인터페이스를 구현하는 타입입니다. 표준 컴포넌트는 부착된 엔티티에 대한 정보를 보유하는 데이터 필드를 선택적으로 가질 수 있습니다.
 
 - 한 컴포넌트는 엔티티 당 한 번만 부착될 수 있습니다.
 - 부착된 컴포넌트는 엔티티에서 제거될 수 있습니다.
@@ -33,14 +33,29 @@ Unity의 컴포넌트는 엔티티의 특정 속성이나 동작을 정의하는
 
 #### 공유된 컴포넌트
 
-공유된 컴포넌트는 `ISharedComponentData` 인터페이스를 구현하는 타입입니다. 공유된 컴포넌트는 표준 컴포넌트와 비슷하게 동작하지만, [아키타입 청크](https://cs2.paradoxwikis.com/ECS_-_Entity_Component_System#Archetypes)에서 다르게 저장됩니다.
+공유된 컴포넌트는 **`ISharedComponentData`** 인터페이스를 구현하는 타입입니다. 공유된 컴포넌트는 표준 컴포넌트와 비슷하게 동작하지만, [아키타입 청크](https://cs2.paradoxwikis.com/ECS_-_Entity_Component_System#Archetypes)에서 다르게 저장됩니다.
 
 자세한 내용은 [Unity 문서](https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/components-shared-introducing.html)를 참고하세요.
 
 #### 버퍼 컴포넌트
 
-버퍼 컴포넌트는 'IBufferElementData' 인터페이스를 구현하는 타입입니다. 버퍼는 배열이나 데이터의 연속을 보유하는 다른 유형의 컴포넌트입니다. 엔터티 당 한 번만 부착할 수 있는 표준 컴포넌트와는 반대입니다.
+버퍼 컴포넌트는 **`IBufferElementData`** 인터페이스를 구현하는 타입입니다. 버퍼는 배열이나 데이터의 연속을 보유하는 다른 유형의 컴포넌트입니다. 엔터티 당 한 번만 부착할 수 있는 표준 컴포넌트와는 반대입니다.
+
+버퍼를 컴포넌트의 동적 목록으로 생각하세요. 게임 내 버퍼의 좋은 예는 `Game.Economy.Resources`입니다. 이는 엔티티(예: 산업용 건물)가 가지고 있는 자원이 각각 얼마나 있는 지를 저장하는 데 사용됩니다. 엔터티에 연결된 버퍼 배열의 요소 수에는 제한이 없습니다. 이는 게임이나 모드가 버퍼를 조작하는 방식에 따라 예시의 건물이 요소를 0개, 2개 또는 심지어 40개도 가질 수 있다는 것을 의미합니다.
+
+### 시스템
 
 
-버퍼를 컴포넌트의 동적 목록으로 생각하세요. 게임 내 버퍼의 좋은 예는 `Game.Economy.Resources`입니다. 엔티티(예: 산업용 건물)가 보유한 각 리소스의 양을 저장하는 데 사용됩니다. 엔티티에 얼마나 많은 Buffer 배열 요소 수에는 제한이 없습니다. 이는 게임이나 모드가 버퍼를 조작하는 방식에 따라 우리 예의 건물 목록에 0, 2, 심지어 40개의 요소가 있을 수 있음을 의미합니다.
+시스템은 게임의 특정 기능을 처리하는 관리자와 같습니다. 시스템은 다른 데이터의 조각(컴포넌트)들이 서로 어떻게 상호작용하는지를 결정합니다.
 
+시스템은 시티즈 스카이라인 2의 필수적인 부분이며, 게임에서 일어나는 대부분의 일은 시스템을 통해 이루어집니다. 그리고 모드는 자신만의 시스템을 만들 수 있습니다. 이에 대해 더 자세히 알아보려면 [Systems](https://cs2.paradoxwikis.com/Systems) 가이드를 확인하세요.
+
+## 시티즈 1에서 ECS로
+
+기존에는, 게임 오브젝트에 대한 데이터와 정보가 오브젝트/클래스 자체에 직접 저장되었습니다. 이는 특히 어디에서든 많은 일이 일어나는 시뮬레이션 게임에서 모드를 통한 커스텀을 더 어렵게 만들고 엔진이 모든 정보를 처리할 수 있는 속도를 제한했습니다. 이것이 어떻게 결과적으로 나쁜 코딩 습관인 클래스가 한 번에 너무 많은 일을 하는 것을 만들어 내는지는 말할 것도 없습니다.
+
+이제는, ECS에 데이터와 정보가 "**컴포넌트**"라고 불리는 작은 조각들로 분할니다. 그런 다음 이러한 컴포넌트는 엔티티에 연결되어 엔티티가 게임과 상호 작용하는 방식을 형성합니다.
+
+For example, if you want your custom object to have a location in the world, previously you would add the {x, y, z} coordinates directly in the object's class. Well, now you can just use the Transform component provided by the game, which is a struct, and attach it to any entity in the game, allowing the component to hold that information for the entity so it's used by systems that utilize the component. Another example when modding existing entities is attaching a custom component to an entity. That custom component can hold any information that your mod needs, like the default value of the electricity consumption of that entity. This example would allow you to keep track of the base value in order to apply a percentage change to the "base" value without losing it when you apply your edits to the ElectricityConsumer component's data.
+
+예를 들어, 만약 나의 커스텀 오브젝트가 월드에서 위치를 갖게 하고 싶다면 이전에는 오브젝트의 클래스에 직접적으로 {x, y, z} 좌표를 추가해야 했습니다. 흠, 이제는 그냥 게임에서 제공하는 **`struct`**인 `Transform` 컴포넌트를 사용할 수 있습니다. 그리고 이 컴포넌트를 게임의 아무 엔티티에 붙입니다. 이는 컴포넌트가 엔티티에 대해 정보를 가지고 있게 허용하므로 엔티티를 그 컴포넌트를 사용하는 시스템에서 사용될 수 있게 합니다. 기존 엔티티가 수정되는 또다른 예는 커스텀 컴포넌트를 엔티티에 붙이는 상황입니다. 해당 커스텀 컴포넌트는 당신의 모드가 필요로 하는 어떤 정보든 가질 수 있습니다. 예를 들어 엔티티의 전기 소모 기본값처럼. 이 예를 사용하면 **`ElectricityConsumer`** 컴포넌트의 데이터에 편집 내용을 적용할 때 기본 값을 잃지 않고 "기본" 값에 백분율 변경을 적용하기 위해 기본 값을 추적할 수 있습니다.
