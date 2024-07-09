@@ -266,9 +266,9 @@ _*참고:_ `Event` 컴포넌트가 부착된 경우에만 클린업됩니다. `C
 
 ### PrepareCleanUpSystem
 
-`PrepareCleanUpSystem`은 `MainLoop` 시스템 업데이트 단계([시스템 업데이트 단계](https://github.com/neinnew-csiimod/modding/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C#%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EB%8B%A8%EA%B3%84)<sup>[원문](https://cs2.paradoxwikis.com/Systems#Update_Phases)</sup> 참고) 직후에 실행됩니다. 이것은 `Deleted` 및 `Event` 컴포넌트가 모두 있는 모든 엔티티를 클린업으로 마킹하고 위 표에 있는 나머지 모든 클린업 컴포넌트도 마킹합니다.
+`PrepareCleanUpSystem`은 `MainLoop` 시스템 업데이트 단계([시스템 업데이트 단계](https://github.com/neinnew-csiimod/modding/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C#%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8-%EB%8B%A8%EA%B3%84)<sup>[원문](https://cs2.paradoxwikis.com/Systems#Update_Phases)</sup> 참고) 직후에 실행됩니다. 이 시스템은 `Deleted` 및 `Event` 컴포넌트가 모두 있는 모든 엔티티를 클린업으로 마킹하고 위 표에 있는 나머지 모든 클린업 컴포넌트도 마킹합니다.
 
 ### CleanUpSystem
 
-`CleanUpSystem`은 (MainLoop 및 UI 업데이트 단계 이후인)`CleanUp` 시스템 업데이트 단계 중에 실행됩니다. 이는 "Deleted&Event"로 마킹된 모든 엔티티를 가져와서 삭제합니다. 다른 마킹된 컴포넌트는 단순히 제거됩니다.
+`CleanUpSystem`은 (MainLoop 및 UI 업데이트 단계 이후인)`CleanUp` 시스템 업데이트 단계 중에 실행됩니다. 이 시스템은 "Deleted&Event"로 마킹된 모든 엔티티를 가져와서 삭제합니다. 다른 마킹된 컴포넌트는 단순히 제거됩니다.
 
